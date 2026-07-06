@@ -4,6 +4,31 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
+			"label": "dev: extension + qqmusic",
+			"type": "shell",
+			"command": "pnpm dev",
+			"problemMatcher": {
+				"owner": "touchfish",
+				"pattern": {
+					"regexp": "^$"
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": ".",
+					"endsPattern": "(Local:\\s+http://localhost:5177|Compiler finished)"
+				}
+			},
+			"isBackground": true,
+			"presentation": {
+				"reveal": "always",
+				"group": "watchers"
+			},
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			}
+		},
+		{
 			"type": "npm",
 			"script": "watch",
 			"problemMatcher": [],
@@ -12,10 +37,7 @@
 				"reveal": "never",
 				"group": "watchers"
 			},
-			"group": {
-				"kind": "build",
-				"isDefault": true
-			}
+			"group": "build"
 		},
 		{
 			"type": "npm",

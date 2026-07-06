@@ -53,10 +53,6 @@ const extensionConfig = {
           },
         ],
       },
-      {
-        test: /(zhihu|xhs|weread)\.raw\.js$/,
-        type: "asset/source",
-      },
     ],
   },
   plugins: [],

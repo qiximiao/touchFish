@@ -1,6 +1,11 @@
-import { window, StatusBarAlignment, StatusBarItem, Disposable, EventEmitter, Event } from "vscode";
+import {
+  window,
+  StatusBarAlignment,
+  StatusBarItem,
+  Disposable,
+} from "vscode";
 
-export type MusicModule = "qqmusic" | "xiaoyuzhou" | "netease";
+export type MusicModule = "qqmusic";
 
 export interface PlaybackStatus {
   title: string;
@@ -15,10 +20,6 @@ export class MusicStatusBar implements Disposable {
   private playPauseButton: StatusBarItem;
   private nextButton: StatusBarItem;
 
-  private _onPlaybackInterrupt = new EventEmitter<MusicModule>();
-  public readonly onPlaybackInterrupt: Event<MusicModule> = this._onPlaybackInterrupt.event;
-
-  private activeModule: MusicModule | null = null;
   private isPlaying = false;
   private title = "";
 
@@ -31,11 +32,10 @@ export class MusicStatusBar implements Disposable {
     this.playPauseButton.command = "touchfish.music.playPause";
     this.nextButton.command = "touchfish.music.next";
 
-    this.statusBarItem.text = "$(music) 摸鱼播放器";
+    this.statusBarItem.text = "$(music) QQ音乐";
     this.playPauseButton.text = "$(debug-start)";
     this.nextButton.text = "$(chevron-right)";
-    
-    // 初始状态隐藏，只有当有播放任务时才显示
+
     this.hide();
   }
 
@@ -48,34 +48,18 @@ export class MusicStatusBar implements Disposable {
 
   public update(status: PlaybackStatus) {
     if (status.isPlaying) {
-      if (this.activeModule && this.activeModule !== status.module) {
-        // 另一个播放器开始播放了，通知原播放器暂停
-        this._onPlaybackInterrupt.fire(status.module);
-      }
-      this.activeModule = status.module;
       this.title = status.title;
       this.isPlaying = true;
     } else {
-      // 如果它不是当前激活的模块（比如它只是被互斥逻辑暂停了），就不理它
-      if (this.activeModule !== status.module) {
-        return;
-      }
       this.isPlaying = false;
     }
 
-    let moduleName = "摸鱼播放器";
-    if (this.activeModule === "qqmusic") {
-      moduleName = "QQ音乐";
-    } else if (this.activeModule === "xiaoyuzhou") {
-      moduleName = "小宇宙";
-    } else if (this.activeModule === "netease") {
-      moduleName = "网易云音乐";
-    }
-    
     this.statusBarItem.text = `$(music) ${this.title}`;
-    this.statusBarItem.tooltip = `正在播放 (${moduleName}): ${this.title}${status.artist ? ` - ${status.artist}` : ""}\n点击: 打开播放器面板`;
-    
-    this.playPauseButton.text = this.isPlaying ? "$(debug-pause)" : "$(debug-start)";
+    this.statusBarItem.tooltip = `正在播放 (QQ音乐): ${this.title}${status.artist ? ` - ${status.artist}` : ""}\n点击: 打开播放器面板`;
+
+    this.playPauseButton.text = this.isPlaying
+      ? "$(debug-pause)"
+      : "$(debug-start)";
     this.playPauseButton.tooltip = this.isPlaying ? "暂停" : "播放";
 
     this.statusBarItem.show();
@@ -90,7 +74,7 @@ export class MusicStatusBar implements Disposable {
   }
 
   public getActiveModule(): MusicModule | null {
-    return this.activeModule;
+    return this.isPlaying ? "qqmusic" : null;
   }
 
   public dispose() {

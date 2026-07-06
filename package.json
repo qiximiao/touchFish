@@ -1,217 +1,35 @@
 {
-	"publisher": "ylw",
-	"name": "touchfish",
-	"displayName": "TouchFish",
-	"description": "b站,bilibili,it之家,小红书,chiphell,v2ex,虎扑步行街,nga,知乎,微博,Linux.do,X,Twitter,微信读书,weread,摸鱼聚合插件,沉浸式主题,qq音乐,qqmusic,网易云音乐,网易云,netease,播客,xiaoyuzhou,小宇宙",
-	"version": "16.9.0",
+	"publisher": "qiximiao",
+	"name": "touchfish-qqmusic",
+	"displayName": "TouchFish QQMusic",
+	"description": "VS Code QQ音乐摸鱼插件，支持歌单推荐、排行榜、搜索、播放、歌词显示",
+	"version": "1.0.0",
 	"icon": "logo.png",
 	"engines": {
 		"vscode": "^1.80.0"
 	},
 	"activationEvents": [
-		"onView:touchfish"
+		"onView:qqmusic"
 	],
 	"license": "SEE LICENSE IN LICENSE.txt",
 	"keywords": [
-		"ithome",
-		"it之家",
-		"chiphell",
-		"v2ex",
-		"hupu",
-		"weibo",
-		"zhihu",
-		"虎扑步行街",
-		"nga",
-		"linux.do",
-		"linuxdo",
-		"沉浸式主题",
-		"纯色主题",
-		"摸鱼",
-		"微博",
-		"知乎",
-		"小红书",
-		"xiaohongshu",
-		"xhs",
-		"bilibili",
-		"b站",
 		"qqmusic",
 		"qq音乐",
-		"xiaoyuzhou",
-		"小宇宙",
-		"播客",
-		"x",
-		"twitter",
-		"weread",
-		"微信读书",
-		"netease",
-		"网易云",
-		"网易云音乐"
+		"摸鱼",
+		"music"
 	],
 	"categories": [
 		"Other"
 	],
 	"main": "./dist/extension.js",
 	"contributes": {
-		"themes": [
-			{
-				"label": "ylw-dark-theme",
-				"uiTheme": "vs-dark",
-				"path": "./themes/ylw-dark-color-theme.json"
-			}
-		],
 		"configuration": {
 			"title": "touchfish",
 			"properties": {
-				"touchfish.showImg": {
-					"type": "boolean",
-					"default": true,
-					"description": "是否显示图片"
-				},
-				"touchfish.weiboCookie": {
-					"type": "string",
-					"description": "微博cookie"
-				},
-				"touchfish.showNewsNumber": {
-					"type": "number",
-					"default": 10,
-					"description": "每个新闻页显示多少条新闻"
-				},
-				"touchfish.showNewsWordNumber": {
-					"type": [
-						"null",
-						"number"
-					],
-					"default": null,
-					"description": "每条新闻显示多少字数"
-				},
-				"touchfish.v2exTab": {
-					"type": "string",
-					"default": "all",
-					"description": "v2ex默认tab",
-					"enum": [
-						"all",
-						"tech",
-						"creative",
-						"play",
-						"apple",
-						"jobs",
-						"deals",
-						"city",
-						"qna",
-						"hot",
-						"r2"
-					],
-					"enumDescriptions": [
-						"全部",
-						"技术",
-						"创意",
-						"好玩",
-						"Apple",
-						"酷工作",
-						"交易",
-						"城市",
-						"问与答",
-						"最热",
-						"R2"
-					]
-				},
-				"touchfish.hupuTab": {
-					"type": "string",
-					"default": "all-gambia",
-					"description": "虎扑默认tab",
-					"enum": [
-						"all-gambia",
-						"topic-daily",
-						"stock",
-						"history",
-						"fit",
-						"love",
-						"school",
-						"workplace"
-					],
-					"enumDescriptions": [
-						"步行街热帖",
-						"步行街主干道",
-						"股票区",
-						"历史区",
-						"健身区",
-						"恋爱区",
-						"校园区",
-						"职场区"
-					]
-				},
-				"touchfish.ngaTab": {
-					"type": "string",
-					"default": "-7",
-					"description": "NGA默认tab",
-					"enum": [
-						"-7",
-						"-7955747",
-						"-343809",
-						"-81981",
-						"524",
-						"843",
-						"706",
-						"-576177",
-						"-39223361",
-						"436",
-						"472",
-						"-202020"
-					],
-					"enumDescriptions": [
-						"网事杂谈",
-						"晴风村",
-						"寂寞的车",
-						"生命之杯",
-						"漩涡书院",
-						"国际新闻",
-						"股票大时代",
-						"音乐影视",
-						"娱乐吃瓜",
-						"消费电子",
-						"Cosplay",
-						"程序员职业交流"
-					]
-				},
-				"touchfish.ngaCookie": {
-					"type": "string",
-					"description": "NGA cookie"
-				},
-				"touchfish.zhihuCookie": {
-					"type": "string",
-					"description": "知乎 cookie"
-				},
-				"touchfish.xhsCookie": {
-					"type": "string",
-					"description": "小红书 cookie"
-				},
-				"touchfish.linuxDoCookie": {
-					"type": "string",
-					"description": "Linux.do cookie，访问 RSS 源需要"
-				},
-				"touchfish.linuxDoTab": {
-					"type": "string",
-					"default": "latest",
-					"description": "Linux.do 默认 tab",
-					"enum": [
-						"latest",
-						"hot",
-						"top"
-					],
-					"enumDescriptions": [
-						"最新",
-						"热门",
-						"排行榜"
-					]
-				},
 				"touchfish.fontSize": {
 					"type": "number",
 					"default": 14,
 					"description": "全局字体大小"
-				},
-				"touchfish.bilibiliCookie": {
-					"type": "string",
-					"description": "B站 cookie"
 				},
 				"touchfish.qqmusicCredential": {
 					"type": "string",
@@ -226,420 +44,29 @@
 					"type": "boolean",
 					"default": true,
 					"description": "QQ音乐状态栏显示歌词（关闭则显示歌名）"
-				},
-				"touchfish.xiaoyuzhouAccessToken": {
-					"type": "string",
-					"description": "小宇宙 Access Token (x-jike-access-token)"
-				},
-				"touchfish.xiaoyuzhouRefreshToken": {
-					"type": "string",
-					"description": "小宇宙 Refresh Token (x-jike-refresh-token)"
-				},
-				"touchfish.xiaoyuzhouUserInfo": {
-					"type": "string",
-					"default": "",
-					"description": "缓存的小宇宙用户信息 (JSON)"
-				},
-				"touchfish.xiaoyuzhouDeviceId": {
-					"type": "string",
-					"default": "",
-					"description": "小宇宙设备 ID"
-				},
-				"touchfish.xiaoyuzhouStatusBarShowLyric": {
-					"type": "boolean",
-					"default": true,
-					"description": "是否在状态栏显示小宇宙播客字幕(关闭则显示标题名)"
-				},
-				"touchfish.enableWeibo": {
-					"type": "boolean",
-					"default": true,
-					"description": "启用微博模块"
-				},
-				"touchfish.enableZhihu": {
-					"type": "boolean",
-					"default": true,
-					"description": "启用知乎模块"
-				},
-				"touchfish.enableBilibili": {
-					"type": "boolean",
-					"default": true,
-					"description": "启用B站模块"
-				},
-				"touchfish.enableXhs": {
-					"type": "boolean",
-					"default": true,
-					"description": "启用小红书模块"
-				},
-				"touchfish.enableQqmusic": {
-					"type": "boolean",
-					"default": true,
-					"description": "启用QQ音乐模块"
-				},
-				"touchfish.enableXiaoyuzhou": {
-					"type": "boolean",
-					"default": true,
-					"description": "启用小宇宙模块"
-				},
-				"touchfish.enableIthome": {
-					"type": "boolean",
-					"default": true,
-					"description": "启用IT之家模块"
-				},
-				"touchfish.enableChiphell": {
-					"type": "boolean",
-					"default": true,
-					"description": "启用ChipHell模块"
-				},
-				"touchfish.enableV2ex": {
-					"type": "boolean",
-					"default": true,
-					"description": "启用V2ex模块"
-				},
-				"touchfish.enableHupu": {
-					"type": "boolean",
-					"default": true,
-					"description": "启用虎扑模块"
-				},
-				"touchfish.enableNga": {
-					"type": "boolean",
-					"default": true,
-					"description": "启用NGA模块"
-				},
-				"touchfish.enableLinuxdo": {
-					"type": "boolean",
-					"default": true,
-					"description": "启用LinuxDo模块"
-				},
-				"touchfish.enableX": {
-					"type": "boolean",
-					"default": true,
-					"description": "启用X模块"
-				},
-				"touchfish.xCookie": {
-					"type": "string",
-					"description": "X Cookie"
-				},
-				"touchfish.xAuthorization": {
-					"type": "string",
-					"description": "X Authorization"
-				},
-				"touchfish.enableWeread": {
-					"type": "boolean",
-					"default": true,
-					"description": "启用微信读书模块"
-				},
-				"touchfish.wereadCookie": {
-					"type": "string",
-					"description": "微信读书 Cookie"
-				},
-				"touchfish.neteaseCredential": {
-					"type": "string",
-					"description": "网易云音乐登录 Cookie 凭据 (直接连接官方 API，可在侧边栏点击齿轮直接设置)"
-				},
-				"touchfish.neteaseShowStatusBar": {
-					"type": "boolean",
-					"default": true,
-					"description": "是否在状态栏显示网易云音乐播放信息"
-				},
-				"touchfish.neteaseStatusBarShowLyric": {
-					"type": "boolean",
-					"default": true,
-					"description": "网易云音乐状态栏显示歌词（关闭则显示歌名）"
-				},
-				"touchfish.enableNetease": {
-					"type": "boolean",
-					"default": true,
-					"description": "启用网易云音乐模块"
 				}
 			}
 		},
 		"viewsContainers": {
 			"activitybar": [
 				{
-					"id": "touchfish",
-					"title": "TouchFish",
-					"icon": "assets/training.svg"
-				},
-				{
-					"id": "weibo",
-					"title": "TouchFish-Weibo",
-					"icon": "assets/weibo.svg",
-					"when": "config.touchfish.enableWeibo"
-				},
-				{
-					"id": "zhihu",
-					"title": "TouchFish-Zhihu",
-					"icon": "assets/zhihu.svg",
-					"when": "config.touchfish.enableZhihu"
-				},
-				{
-					"id": "bilibili",
-					"title": "TouchFish-Bilibili",
-					"icon": "assets/bilibili.svg",
-					"when": "config.touchfish.enableBilibili"
-				},
-				{
-					"id": "xhs",
-					"title": "TouchFish-Xhs",
-					"icon": "assets/xhs.svg",
-					"when": "config.touchfish.enableXhs"
-				},
-				{
 					"id": "qqmusic",
 					"title": "TouchFish-QQMusic",
-					"icon": "assets/qqmusic.svg",
-					"when": "config.touchfish.enableQqmusic"
-				},
-				{
-					"id": "xiaoyuzhou",
-					"title": "TouchFish-Xiaoyuzhou",
-					"icon": "assets/xiaoyuzhou.svg",
-					"when": "config.touchfish.enableXiaoyuzhou"
-				},
-				{
-					"id": "x",
-					"title": "TouchFish-X",
-					"icon": "assets/x.svg",
-					"when": "config.touchfish.enableX"
-				},
-				{
-					"id": "weread",
-					"title": "TouchFish-Weread",
-					"icon": "assets/weread.svg",
-					"when": "config.touchfish.enableWeread"
-				},
-				{
-					"id": "netease",
-					"title": "TouchFish-Netease",
-					"icon": "assets/netease.svg",
-					"when": "config.touchfish.enableNetease"
+					"icon": "assets/qqmusic.svg"
 				}
 			]
 		},
 		"views": {
-			"weibo": [
-				{
-					"icon": "assets/weibo.svg",
-					"type": "webview",
-					"name": "微博",
-					"id": "weibo",
-					"when": "config.touchfish.enableWeibo"
-				}
-			],
-			"zhihu": [
-				{
-					"icon": "assets/zhihu.svg",
-					"type": "webview",
-					"name": "知乎",
-					"id": "zhihu",
-					"when": "config.touchfish.enableZhihu"
-				}
-			],
-			"xhs": [
-				{
-					"icon": "assets/xhs.svg",
-					"type": "webview",
-					"name": "小红书",
-					"id": "xhs",
-					"when": "config.touchfish.enableXhs"
-				}
-			],
-			"bilibili": [
-				{
-					"icon": "assets/bilibili.svg",
-					"type": "webview",
-					"name": "B站",
-					"id": "bilibili",
-					"when": "config.touchfish.enableBilibili"
-				}
-			],
 			"qqmusic": [
 				{
 					"icon": "assets/qqmusic.svg",
 					"type": "webview",
 					"name": "QQ音乐",
-					"id": "qqmusic",
-					"when": "config.touchfish.enableQqmusic"
-				}
-			],
-			"touchfish": [
-				{
-					"name": "IT之家",
-					"id": "view.ithomeList",
-					"icon": "assets/training.svg",
-					"when": "config.touchfish.enableIthome"
-				},
-				{
-					"name": "chipHell",
-					"id": "view.chiphellList",
-					"icon": "assets/training.svg",
-					"when": "config.touchfish.enableChiphell"
-				},
-				{
-					"id": "view.v2exList",
-					"name": "v2ex",
-					"icon": "assets/training.svg",
-					"when": "config.touchfish.enableV2ex"
-				},
-				{
-					"id": "view.hupuList",
-					"name": "虎扑步行街",
-					"icon": "assets/training.svg",
-					"when": "config.touchfish.enableHupu"
-				},
-				{
-					"id": "view.ngaList",
-					"name": "nga精英玩家俱乐部",
-					"icon": "assets/training.svg",
-					"when": "config.touchfish.enableNga"
-				},
-				{
-					"id": "view.linuxdoList",
-					"name": "Linux.do",
-					"icon": "assets/training.svg",
-					"when": "config.touchfish.enableLinuxdo"
-				},
-				{
-					"id": "view.setting",
-					"name": "设置",
-					"visibility": "hidden",
-					"icon": "assets/training.svg"
-				}
-			],
-			"xiaoyuzhou": [
-				{
-					"icon": "assets/xiaoyuzhou.svg",
-					"type": "webview",
-					"name": "小宇宙",
-					"id": "xiaoyuzhou",
-					"when": "config.touchfish.enableXiaoyuzhou"
-				}
-			],
-			"x": [
-				{
-					"icon": "assets/x.svg",
-					"type": "webview",
-					"name": "X",
-					"id": "x",
-					"when": "config.touchfish.enableX"
-				}
-			],
-			"weread": [
-				{
-					"icon": "assets/weread.svg",
-					"type": "webview",
-					"name": "微信读书",
-					"id": "weread",
-					"when": "config.touchfish.enableWeread"
-				}
-			],
-			"netease": [
-				{
-					"icon": "assets/netease.svg",
-					"type": "webview",
-					"name": "网易云音乐",
-					"id": "netease",
-					"when": "config.touchfish.enableNetease"
+					"id": "qqmusic"
 				}
 			]
 		},
-		"viewsWelcome": [
-			{
-				"view": "view.setting",
-				"contents": "[🛠打开配置页](command:touchfish.openConfigPage)  停止内卷,享受摸鱼!欢迎使用摸鱼小工具!😘😘😘😘😘😘😘😘"
-			}
-		],
 		"commands": [
-			{
-				"command": "itHome.refresh",
-				"title": "刷新",
-				"icon": "$(refresh)"
-			},
-			{
-				"command": "chiphell.refresh",
-				"title": "刷新",
-				"icon": "$(refresh)"
-			},
-			{
-				"command": "v2ex.refresh",
-				"title": "刷新",
-				"icon": "$(refresh)"
-			},
-			{
-				"command": "v2ex.changeTab",
-				"title": "切换tab",
-				"icon": "$(pencil)"
-			},
-			{
-				"command": "hupu.refresh",
-				"title": "刷新",
-				"icon": "$(refresh)"
-			},
-			{
-				"command": "hupu.changeTab",
-				"title": "切换tab",
-				"icon": "$(pencil)"
-			},
-			{
-				"command": "nga.refresh",
-				"title": "刷新",
-				"icon": "$(refresh)"
-			},
-			{
-				"command": "nga.changeTab",
-				"title": "切换tab",
-				"icon": "$(pencil)"
-			},
-			{
-				"command": "linuxdo.refresh",
-				"title": "刷新",
-				"icon": "$(refresh)"
-			},
-			{
-				"command": "touchfish.setLinuxDoToken",
-				"title": "设置 Linux.do Cookie",
-				"icon": "$(settings-gear)"
-			},
-			{
-				"command": "touchfish.switchLinuxDoTab",
-				"title": "切换 Linux.do Tab",
-				"icon": "$(pencil)"
-			},
-			{
-				"command": "touchfish.setZhihuToken",
-				"title": "设置知乎Token",
-				"icon": "$(settings-gear)"
-			},
-			{
-				"command": "touchfish.setWeiboToken",
-				"title": "设置微博Token",
-				"icon": "$(settings-gear)"
-			},
-			{
-				"command": "touchfish.setNgaToken",
-				"title": "设置NGA-Token",
-				"icon": "$(settings-gear)"
-			},
-			{
-				"command": "touchfish.setXhsToken",
-				"title": "设置小红书Cookie",
-				"icon": "$(settings-gear)"
-			},
-			{
-				"command": "touchfish.loginXhsQrCode",
-				"title": "小红书扫码登录",
-				"icon": "$(device-camera)"
-			},
-			{
-				"command": "touchfish.loginXhsPhone",
-				"title": "小红书手机号登录",
-				"icon": "$(device-mobile)"
-			},
-			{
-				"command": "touchfish.setBilibiliToken",
-				"title": "设置B站Cookie",
-				"icon": "$(settings-gear)"
-			},
 			{
 				"command": "touchfish.openQQMusic",
 				"title": "打开 QQ音乐",
@@ -656,16 +83,6 @@
 				"icon": "$(chevron-right)"
 			},
 			{
-				"command": "touchfish.openXiaoyuzhou",
-				"title": "打开小宇宙",
-				"icon": "$(radio-tower)"
-			},
-			{
-				"command": "touchfish.setXiaoyuzhouToken",
-				"title": "设置小宇宙凭据",
-				"icon": "$(settings-gear)"
-			},
-			{
 				"command": "touchfish.music.openActive",
 				"title": "打开当前播放器",
 				"icon": "$(play-circle)"
@@ -677,48 +94,8 @@
 			},
 			{
 				"command": "touchfish.music.next",
-				"title": "下一首/集",
-				"icon": "$(chevron-right)"
-			},
-			{
-				"command": "touchfish.xiaoyuzhou.playPause",
-				"title": "播放/暂停",
-				"icon": "$(play)"
-			},
-			{
-				"command": "touchfish.xiaoyuzhou.nextEpisode",
-				"title": "下一集",
-				"icon": "$(chevron-right)"
-			},
-			{
-				"command": "touchfish.setXToken",
-				"title": "设置X凭据",
-				"icon": "$(settings-gear)"
-			},
-			{
-				"command": "touchfish.setWereadCookie",
-				"title": "设置微信读书Cookie",
-				"icon": "$(settings-gear)"
-			},
-			{
-				"command": "touchfish.openNetease",
-				"title": "打开 网易云音乐",
-				"icon": "$(play-circle)"
-			},
-			{
-				"command": "touchfish.netease.playPause",
-				"title": "播放/暂停",
-				"icon": "$(play)"
-			},
-			{
-				"command": "touchfish.netease.nextSong",
 				"title": "下一首",
 				"icon": "$(chevron-right)"
-			},
-			{
-				"command": "touchfish.setNeteaseCookie",
-				"title": "设置网易云 Cookie",
-				"icon": "$(settings-gear)"
 			}
 		],
 		"keybindings": [
@@ -731,172 +108,28 @@
 				"command": "touchfish.qqmusic.nextSong",
 				"key": "alt+n",
 				"mac": "alt+n"
-			},
-			{
-				"command": "touchfish.netease.playPause",
-				"key": "alt+shift+p",
-				"mac": "alt+shift+p"
-			},
-			{
-				"command": "touchfish.netease.nextSong",
-				"key": "alt+shift+n",
-				"mac": "alt+shift+n"
 			}
-		],
-		"menus": {
-			"view/title": [
-				{
-					"command": "itHome.refresh",
-					"when": "view == view.ithomeList",
-					"group": "navigation"
-				},
-				{
-					"command": "chiphell.refresh",
-					"when": "view == view.chiphellList",
-					"group": "navigation"
-				},
-				{
-					"command": "v2ex.refresh",
-					"when": "view == view.v2exList",
-					"group": "navigation"
-				},
-				{
-					"command": "v2ex.changeTab",
-					"when": "view == view.v2exList",
-					"group": "navigation"
-				},
-				{
-					"command": "hupu.refresh",
-					"when": "view == view.hupuList",
-					"group": "navigation"
-				},
-				{
-					"command": "hupu.changeTab",
-					"when": "view == view.hupuList",
-					"group": "navigation"
-				},
-				{
-					"command": "nga.refresh",
-					"when": "view == view.ngaList",
-					"group": "navigation"
-				},
-				{
-					"command": "nga.changeTab",
-					"when": "view == view.ngaList",
-					"group": "navigation"
-				},
-				{
-					"command": "touchfish.setZhihuToken",
-					"when": "view == zhihu",
-					"group": "navigation"
-				},
-				{
-					"command": "touchfish.setWeiboToken",
-					"when": "view == weibo",
-					"group": "navigation"
-				},
-				{
-					"command": "touchfish.setNgaToken",
-					"when": "view == view.ngaList",
-					"group": "navigation"
-				},
-				{
-					"command": "linuxdo.refresh",
-					"when": "view == view.linuxdoList",
-					"group": "navigation"
-				},
-				{
-					"command": "touchfish.switchLinuxDoTab",
-					"when": "view == view.linuxdoList",
-					"group": "navigation"
-				},
-				{
-					"command": "touchfish.setLinuxDoToken",
-					"when": "view == view.linuxdoList",
-					"group": "navigation"
-				},
-				{
-					"command": "touchfish.setXhsToken",
-					"when": "view == xhs",
-					"group": "navigation"
-				},
-				{
-					"command": "touchfish.loginXhsQrCode",
-					"when": "view == xhs",
-					"group": "navigation"
-				},
-				{
-					"command": "touchfish.loginXhsPhone",
-					"when": "view == xhs",
-					"group": "navigation"
-				},
-				{
-					"command": "touchfish.setBilibiliToken",
-					"when": "view == bilibili",
-					"group": "navigation"
-				},
-				{
-					"command": "touchfish.setXiaoyuzhouToken",
-					"when": "view == xiaoyuzhou",
-					"group": "navigation"
-				},
-				{
-					"command": "touchfish.setXToken",
-					"when": "view == x",
-					"group": "navigation"
-				},
-				{
-					"command": "touchfish.setWereadCookie",
-					"when": "view == weread",
-					"group": "navigation"
-				},
-				{
-					"command": "touchfish.setNeteaseCookie",
-					"when": "view == netease",
-					"group": "navigation"
-				}
-			]
-		}
+		]
 	},
 	"scripts": {
 		"vscode:prepublish": "pnpm package",
 		"compile": "webpack",
 		"watch": "webpack --watch",
 		"package": "webpack --mode production --devtool hidden-source-map",
-		"compile-tests": "tsc -p . --outDir out",
-		"watch-tests": "tsc -p . -w --outDir out",
-		"pretest": "pnpm compile-tests && pnpm compile && pnpm lint",
 		"lint": "eslint src --ext ts",
-		"test": "mocha \"out/src/test/**/*.test.js\"",
-		"build": "vsce package --no-dependencies",
-		"changelog": "standard-version",
-		"publish": "vsce publish --no-dependencies && ovsx publish --no-dependencies",
-		"unpublish": "vsce unpublish && ovsx unpublish",
-		"build-webviews": "pnpm --filter zhihu build && pnpm --filter weibo build && pnpm --filter xhs build && pnpm --filter bilibili build && pnpm --filter qqmusic build && pnpm --filter netease build && pnpm --filter xiaoyuzhou build && pnpm --filter x build && pnpm --filter weread build",
-		"xhs:test": "node ./tools/xhs/test-xhs.js",
-		"xhs:test:live": "node ./tools/xhs/test-xhs.js",
-		"build-publish": "pnpm build-webviews && pnpm package && pnpm changelog && pnpm run publish",
-		"dev": "concurrently -n ZHIHU,WEIBO,X,XHS,BILIBILI,QQMUSIC,NETEASE,XIAOYUZHOU,WEREAD -c magenta,cyan,yellow,blue,green,red,red,white,blue \"pnpm --filter zhihu dev\" \"pnpm --filter weibo dev\" \"pnpm --filter xhs dev\" \"pnpm --filter bilibili dev\" \"pnpm --filter qqmusic dev\" \"pnpm --filter netease dev\" \"pnpm --filter xiaoyuzhou dev\" \"pnpm --filter x dev\" \"pnpm --filter weread dev\"",
-		"build-xhs": "pnpm --filter xhs build",
-		"update-x-ids": "node tools/update_x_ids.js"
+		"build-webviews": "pnpm --filter qqmusic build",
+		"dev": "concurrently -n EXT,QQMUSIC -c cyan,green \"pnpm watch\" \"pnpm --filter qqmusic dev\"",
+		"start": "pnpm dev"
 	},
 	"devDependencies": {
 		"@eslint/js": "9.30.1",
-		"@types/axios": "^0.14.4",
-		"@types/crypto-js": "^4.2.2",
-		"@types/mocha": "^10.0.9",
 		"@types/node": "24.0.13",
 		"@types/vscode": "1.80.0",
 		"@typescript-eslint/eslint-plugin": "8.36.0",
 		"@typescript-eslint/parser": "8.36.0",
-		"@vscode/test-electron": "2.5.2",
 		"concurrently": "^9.0.1",
-		"copy-webpack-plugin": "^13.0.0",
 		"eslint": "9.30.1",
 		"globals": "16.3.0",
-		"mocha": "11.7.1",
-		"playwright": "^1.59.1",
-		"standard-version": "^9.5.0",
 		"ts-loader": "9.5.2",
 		"typescript": "5.8.3",
 		"typescript-eslint": "^8.15.0",
@@ -904,17 +137,10 @@
 		"webpack-cli": "6.0.1"
 	},
 	"dependencies": {
-		"axios": "1.10.0",
-		"bufferutil": "^4.0.9",
-		"canvas": "^3.2.0",
-		"cheerio": "1.1.0",
-		"crypto-js": "^4.2.0",
-		"iconv-lite": "^0.7.2",
-		"utf-8-validate": "^6.0.5",
-		"x-client-transaction-id": "^0.2.3"
+		"axios": "1.10.0"
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/ylw1997/touchFish.git"
+		"url": "https://github.com/qiximiao/touchFish.git"
 	}
 }
